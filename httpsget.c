@@ -390,7 +390,8 @@ int main(int argc, char **argv)
     client_fd =-1;
     if (!http_mode) {   // httpsの場合、TLS対応ソケットを作成できるか試してみる
         client_fd = socket(AF_INET, SOCK_STREAM_TLS, 0);
-        http_mode = 1;  // TLS処理をソケット側でやってくれるのでhttpと同じ扱いにする
+        if (client_fd >= 0)
+            http_mode = 1;  // TLS処理をソケット側でやってくれるのでhttpと同じ扱いにする
     }
     if (client_fd < 0) {
         client_fd = socket(AF_INET, SOCK_STREAM, 0);
